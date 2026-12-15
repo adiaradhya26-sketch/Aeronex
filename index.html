@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>AERONEX – The Intelligence Behind Aviation</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a1530'/%3E%3Cpath d='M10 46 32 12l22 34-22-10z' fill='%232f8bff'/%3E%3Ccircle cx='32' cy='44' r='9' fill='none' stroke='%2322d3ee' stroke-width='3'/%3E%3C/svg%3E">
+<style>
+:root{--bg:#f4f7fc;--card:#fff;--tx:#0a1530;--mu:#5b6a85;--bd:#dbe3f0;--ac:#1f6fe0;--cy:#0891b2;--ok:#15803d;--wn:#b45309;--no:#b91c1c}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#060d1f;--card:#0d1a38;--tx:#e8eefc;--mu:#93a3c4;--bd:#1c2b52;--ac:#3b8bff;--cy:#22d3ee;--ok:#4ade80;--wn:#fbbf24;--no:#f87171}}
+*{box-sizing:border-box}html{height:100%}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100%;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+a{color:var(--ac)}h2{margin:.2em 0 .6em}h3{margin:.2em 0 .4em}
+header{display:flex;align-items:center;gap:12px;padding:10px 16px;background:var(--card);border-bottom:1px solid var(--bd);position:sticky;top:0;z-index:5}
+.logo{display:flex;align-items:center;gap:8px;font-weight:800;letter-spacing:.18em}
+nav{display:flex;gap:4px;overflow-x:auto;flex:1}
+nav button{background:none;border:0;color:var(--mu);padding:8px 12px;border-radius:8px;cursor:pointer;font:inherit;white-space:nowrap}
+nav button.on{background:var(--ac);color:#fff}
+main{max-width:1050px;margin:0 auto;padding:16px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px;margin-bottom:14px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(290px,1fr))}
+input,select,button.b,textarea{font:inherit;padding:8px 10px;border-radius:8px;border:1px solid var(--bd);background:var(--bg);color:var(--tx)}
+button.b{background:var(--ac);color:#fff;border:0;cursor:pointer}button.g{background:var(--bd);color:var(--tx)}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.row>input,.row>select{flex:1;min-width:110px}
+.mu{color:var(--mu);font-size:13px}.tag{display:inline-block;padding:2px 9px;border-radius:99px;font-size:12px;font-weight:700;border:1px solid var(--bd);color:var(--mu)}
+.go,.t-open{color:var(--ok)}.caution,.t-soon{color:var(--wn)}.nogo,.t-no{color:var(--no)}
+.t-open{border-color:var(--ok)}.t-no{border-color:var(--bd);color:var(--mu)}
+.bar{height:10px;background:var(--bd);border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--ac),var(--cy))}
+.wx{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:8px}.wx>div{border:1px solid var(--bd);border-radius:10px;padding:8px}
+#chatlog{height:min(55vh,430px);overflow-y:auto;display:flex;flex-direction:column;gap:8px;padding:6px}
+.m{max-width:88%;padding:8px 12px;border-radius:12px;background:var(--bg);border:1px solid var(--bd);white-space:pre-wrap;word-wrap:break-word}.m.u{align-self:flex-end;background:var(--ac);color:#fff;border:0}
+.chips{display:flex;gap:6px;flex-wrap:wrap}.chips button{border:1px solid var(--bd);background:var(--bg);color:var(--tx);border-radius:99px;padding:4px 12px;cursor:pointer;font:inherit;font-size:13px}.chips button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+details{border:1px solid var(--bd);border-radius:8px;padding:6px 10px;margin:6px 0}summary{cursor:pointer;font-weight:600}
+.table{overflow-x:auto}table{width:100%;border-collapse:collapse}td,th{padding:6px;border-bottom:1px solid var(--bd);text-align:left;font-size:14px}
+.nw{padding:9px 0;border-bottom:1px solid var(--bd)}.nw a{font-weight:600;text-decoration:none}
+#auth{max-width:380px;margin:8vh auto;padding:16px}.hide{display:none}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute"><symbol id="lg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#0a1530"/><path d="M10 46 32 12l22 34-22-10z" fill="#2f8bff"/><circle cx="32" cy="44" r="9" fill="none" stroke="#22d3ee" stroke-width="3"/><circle cx="32" cy="44" r="2.5" fill="#fff"/></symbol></svg>
+
+<div id="auth"><div class="card">
+<div class="logo" style="justify-content:center;font-size:22px"><svg width="40" height="40"><use href="#lg"/></svg>AERONEX</div>
+<p class="mu" style="text-align:center">The Intelligence Behind Aviation.</p>
+<div class="row"><input id="em" type="email" placeholder="Email"></div>
+<div class="row"><input id="pw" type="password" placeholder="Password (min 6 chars)" onkeydown="if(event.key=='Enter')auth('in')"></div>
+<div class="row"><button class="b" onclick="auth('in')">Log in</button><button class="b" onclick="auth('up')" style="background:var(--cy)">Create account</button></div>
+<p id="aerr" class="nogo"></p>
+<p class="mu">Accounts are stored in this browser only. For multi-device logins, connect Supabase or Netlify Identity.</p>
+</div></div>
+
+<div id="app" class="hide">
+<header><div class="logo"><svg width="30" height="30"><use href="#lg"/></svg><span>AERONEX</span></div>
+<nav id="nav"></nav><button class="b g" onclick="logout()">Log out</button></header>
+<main id="main"></main></div>
+
+<script>
+const $=s=>document.querySelector(s);
+const S={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let user=S.get('ax_session',null);
+async function hash(p){try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('ax'+p));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){return btoa(p)}}
+async function auth(m){const e=$('#em').value.trim().toLowerCase(),p=$('#pw').value;
+ if(!/\S+@\S+\.\S+/.test(e)||p.length<6){$('#aerr').textContent='Enter a valid email and a password of 6+ characters.';return}
+ const u=S.get('ax_users',{}),h=await hash(p);
+ if(m==='up'){if(u[e]){$('#aerr').textContent='Account already exists. Log in instead.';return}u[e]=h;S.set('ax_users',u)}
+ else if(u[e]!==h){$('#aerr').textContent='Wrong email or password.';return}
+ user=e;S.set('ax_session',e);tab='Aero';boot()}
+function logout(){user=null;S.set('ax_session',null);boot()}
+const D=()=>S.get('ax_d_'+user,{log:[],exams:[],meds:[]}),saveD=d=>S.set('ax_d_'+user,d);
+
+/* ---------- live feed helper (Google News / Reddit RSS) ---------- */
+function stripHtml(h){const t=document.createElement('div');t.innerHTML=h||'';return (t.textContent||'').trim()}
+function parseDate(s){const d=new Date(String(s).includes('T')?s:String(s).replace(' ','T')+'Z');return isNaN(d)?null:d}
+async function feed(url,ttl=30){const k='ax_f_'+url,c=S.get(k,null);if(c&&Date.now()-c.t<ttl*6e4)return c.v;
+ let items=null;
+ try{const r=await fetch('/.netlify/functions/research?type=rss&url='+encodeURIComponent(url));if(r.ok){const j=await r.json();if(j.items&&j.items.length)items=j.items}}catch(e){}
+ if(!items)try{const r=await fetch('https://api.rss2json.com/v1/api.json?rss_url='+encodeURIComponent(url));const j=await r.json();if(j.status==='ok')items=j.items.map(i=>({title:i.title,link:i.link,date:i.pubDate,desc:i.description}))}catch(e){}
+ if(!items){try{const r=await fetch('https://api.allorigins.win/raw?url='+encodeURIComponent(url));const x=new DOMParser().parseFromString(await r.text(),'text/xml');
+  items=[...x.querySelectorAll('item')].map(i=>({title:i.querySelector('title')?.textContent||'',link:i.querySelector('link')?.textContent||'',date:i.querySelector('pubDate')?.textContent||'',desc:i.querySelector('description')?.textContent||''}));if(!items.length)items=null}catch(e){}}
+ if(!items)throw new Error('feed unavailable');S.set(k,{t:Date.now(),v:items});return items}
+const gnews=q=>feed('https://news.google.com/rss/search?q='+encodeURIComponent(q)+'&hl=en-IN&gl=IN&ceid=IN:en');
+function splitTitle(t){const i=t.lastIndexOf(' - ');return i>0?[t.slice(0,i),t.slice(i+3)]:[t,'']}
+const ago=d=>{if(!d)return '';const h=(Date.now()-d)/36e5;return h<1?'just now':h<24?Math.round(h)+'h ago':Math.round(h/24)+'d ago'};
+
+/* ---------- navigation ---------- */
+const tabs=['Aero','Dashboard','Cadet Programmes','News','Weather'];let tab='Aero';
+function boot(){$('#auth').classList.toggle('hide',!!user);$('#app').classList.toggle('hide',!user);if(user){$('#nav').innerHTML=tabs.map(t=>`<button class="${t==tab?'on':''}" onclick="go('${t}')">${t}</button>`).join('');render()}}
+function go(t){tab=t;boot()}
+function render(){({'Aero':aero,'Dashboard':dash,'Cadet Programmes':cadet,'News':news,'Weather':weather})[tab]()}
+
+/* ---------- Aero chatbot ---------- */
+const KB=[
+[/(cpl|commercial pilot).*(eligib|requirement|need|how)|how.*become.*(pilot|commercial)/i,"Typical route to a DGCA (India) CPL: be at least 18, pass Class 12 with Physics & Maths (or equivalent), hold a DGCA Class 1 medical, complete DGCA ground exams (Air Navigation, Regulations, Meteorology, Technical General & Specific), get the RTR(A) licence, and log about 200 flight hours including the required solo, cross-country and night hours. Then pass the skill test. Rules change, so confirm on dgca.gov.in."],
+[/medical/i,"Pilots need an aviation medical from a DGCA-approved examiner. Class 1 is needed for a commercial licence, and Class 2 is typically used for a student/private licence. Get a Class 1 medical early, before paying for training, so you know you qualify. Check dgca.gov.in for the current requirements."],
+[/rtr|frtol|radio telephony/i,"RTR(A) (Radio Telephony Restricted, Aeronautical) is the radio operator licence pilots need in India. It involves a written test and a practical radio exam through the Wireless Planning & Coordination wing. See the Dashboard exam tracker for the syllabus."],
+[/syllabus|ground exam|dgca exam/i,"Add a DGCA CPL exam in Dashboard → Exams and the full subject-wise syllabus appears there."],
+[/cadet|indigo|air india|sponsor/i,"Cadet programmes are airline-sponsored or airline-partnered pilot training pathways. Open/Not Open status for 13 major airlines is on the Cadet Programmes tab, based on recent news. Always confirm eligibility and dates on the airline's official careers page."],
+[/fto|flight school|academy|adelaide|chimes|insight|new zealand|australia/i,"Choosing an FTO: compare the licence pathway (DGCA conversion or local), total cost, fleet, weather and flying days, accommodation, and international-student rules. Fees should only be trusted when the FTO publishes them officially."],
+[/cost|fee|price|loan|scholar|financ|fund/i,"CPL training cost varies a lot by country and school, so ask each FTO for a written, all-inclusive quote. Options include education loans from banks, airline sponsorships, and scholarships."],
+[/salary|pay|earn/i,"Pilot pay varies widely by airline, aircraft, country and experience, and I can't quote a reliable number here. Check airline-published figures and reputable industry surveys."],
+[/weather|safe to fly|wind|metar|taf/i,"For weather, use the Weather tab for a 7-day GO / CAUTION / NO-GO outlook for any location. Before any real flight, check the official METAR/TAF and talk to your instructor."]];
+const SUG=['How do I become a commercial pilot?','Latest cadet pilot news','What is RTR(A)?','What is the time?'];
+function aero(){const h=S.get('ax_chat_'+user,[]);if(!h.length)h.push({r:'a',t:"Hi, I'm Aero ✈️ Your AERONEX aviation assistant. Ask me about cadet programmes, DGCA, CPL training, medicals or costs, or just say hello."});
+ $('#main').innerHTML=`<h2>Aero</h2><div class="card"><div id="chatlog"></div><div class="chips" style="margin:6px 0">${SUG.map(s=>`<button onclick="ask(this.textContent)">${esc(s)}</button>`).join('')}<button onclick="S.set('ax_chat_'+user,[]);aero()">Clear chat</button></div>
+ <div class="row"><input id="ci" placeholder="Message Aero…" autocomplete="off" onkeydown="if(event.key=='Enter')ask()"><button class="b" onclick="ask()">Send</button></div>
+ <p class="mu">Official facts come from airline/regulator sites. Aero's explanations are AI-generated guidance, and headlines come from live Google News.</p></div>`;
+ h.forEach(m=>addMsg(m.r,m.t,true));}
+function addMsg(r,t,html){const l=$('#chatlog');if(!l)return null;const d=document.createElement('div');d.className='m'+(r=='u'?' u':'');d[html?'innerHTML':'textContent']=r=='u'?esc(t):t;if(r=='a'&&html)d.innerHTML=t.includes('<a ')?t:esc(t);l.appendChild(d);l.scrollTop=l.scrollHeight;return d}
+function casual(q){const t=q.toLowerCase().trim(),n=new Date(),nm=user.split('@')[0],short=t.split(/\s+/).length<=6;
+ if(short&&/^(hi+|hello+|hey+|yo|namaste|hola|good (morning|afternoon|evening|night))\b/.test(t)){const h=n.getHours();return `${h<12?'Good morning':h<17?'Good afternoon':'Good evening'}, ${nm}! How can I help with your flying journey today?`}
+ if(/how are you|how'?s it going|what'?s up|wassup/.test(t))return "Doing great and ready for takeoff! What are you working on?";
+ if(/\b(what('?s| is) the time|current time|time now|what time)\b|^time\??$/.test(t))return 'It is '+n.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})+' on your device clock.';
+ if(/(what('?s| is) (the )?(date|day)|today'?s date|what day|^date\??$|^today\??$)/.test(t))return 'Today is '+n.toLocaleDateString([],{weekday:'long',year:'numeric',month:'long',day:'numeric'})+'.';
+ if(/^(thanks|thank you|thx|ty)\b/.test(t))return "Anytime! Blue skies ☀️";
+ if(/who are you|your name|what are you/.test(t))return "I'm Aero, the AERONEX aviation assistant.";
+ if(/^(bye|goodbye|see you|good night)\b/.test(t))return "Safe flying! See you soon ✈️";
+ return null}
+async function ask(txt){const i=$('#ci');const q=(txt||(i&&i.value)||'').trim();if(!q)return;if(i)i.value='';
+ const h=S.get('ax_chat_'+user,[]);h.push({r:'u',t:q});addMsg('u',q);
+ let a=casual(q);let html=false;
+ if(!a){const w=addMsg('a','Thinking…');
+  try{const c=new AbortController();setTimeout(()=>c.abort(),28000);const r=await fetch('/.netlify/functions/aero',{method:'POST',signal:c.signal,headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:h.slice(-10).map(m=>({role:m.r=='u'?'user':'assistant',content:m.t.replace(/<[^>]+>/g,'')}))})});
+   if(!r.ok)throw 0;const jj=await r.json();a=esc(jj.reply)+(jj.sources&&jj.sources.length?'<br><br><b>Sources:</b><br>'+jj.sources.map((x,i)=>`[${i+1}] <a href="${esc(x.link)}" target="_blank" rel="noopener">${esc(x.title)}</a>`).join('<br>'):'')}
+  catch(e){const hit=KB.find(k=>k[0].test(q));a=hit?esc(hit[1]):esc("I don't have a verified answer for that in my built-in knowledge. Here's what the latest news says:");
+   if(!hit||/news|latest|recent|announce|open/i.test(q)){try{const it=(await gnews(q+' aviation when:30d')).slice(0,4);a+='<br><br><b>Live headlines (Google News):</b><br>'+it.map(x=>{const [t,s]=splitTitle(x.title);return `• <a href="${esc(x.link)}" target="_blank" rel="noopener">${esc(t)}</a> <span class="mu">${esc(s)} ${ago(parseDate(x.date))}</span>`}).join('<br>')}catch(e2){a+=esc(' (Live news is unavailable right now.)')}}}
+  html=true;w.innerHTML=a;h.push({r:'a',t:a});S.set('ax_chat_'+user,h.slice(-40));$('#chatlog').scrollTop=1e9;return}
+ h.push({r:'a',t:esc(a)});addMsg('a',a);S.set('ax_chat_'+user,h.slice(-40))}
+
+/* ---------- Dashboard ---------- */
+const FLIGHT_CATS=['Dual instruction','Solo','PIC','Night','Cross-country','Instrument','Simulator'];
+const SYL={'DGCA CPL (Ground Exams)':{
+'Air Navigation':['Basic navigation, charts & projections','Dead reckoning, wind triangle, ETA/fuel','Radio navigation aids (VOR, NDB, DME, ILS)','GPS & RNAV basics','Instruments: altimeter, ASI, compass, gyros'],
+'Air Regulations':['ICAO Annexes & Chicago Convention','Indian Aircraft Rules & CARs','Licensing & privileges','Rules of the air, airspace classes','ATC procedures, flight plans, accident reporting'],
+'Aviation Meteorology':['Atmosphere, pressure, temperature','Wind, clouds, fog, visibility','Thunderstorms, icing, turbulence','METAR/TAF/SIGMET interpretation','Weather charts & forecasts'],
+'Technical General':['Principles of flight & aerodynamics','Aircraft structures & systems','Piston engine, propellers, fuel & electrical','Performance, weight & balance','Human performance & limitations'],
+'Technical Specific (Type)':['Specific aircraft type systems','Limitations, normal & emergency procedures','Performance data for the type']},
+'RTR(A) – Radio Telephony':{'Written':['Radio procedures & phraseology','Q-codes, distress/urgency calls','Radio theory & regulations'],'Practical':['R/T transmission exercises']}};
+function dash(){const d=D();const tot=d.log.reduce((a,x)=>a+ +x.h,0),by={};d.log.forEach(x=>by[x.cat]=(by[x.cat]||0)+ +x.h);const T=200;
+ const saved=S.get('ax_saved_'+user,[]);
+ $('#main').innerHTML=`<h2>Dashboard</h2><div class="mu">Signed in as ${esc(user)}</div>
+ <div class="grid"><div class="card"><h3>Flying hours logbook</h3>
+ <div style="font-size:28px;font-weight:700">${tot.toFixed(1)} h <span class="mu" style="font-size:14px">/ ${T} h (typical DGCA CPL minimum)</span></div>
+ <div class="bar"><i style="width:${Math.min(100,tot/T*100)}%"></i></div>
+ <p class="mu">${Object.entries(by).map(([k,v])=>k+': '+v.toFixed(1)).join(' · ')||'No hours logged yet.'}</p>
+ <div class="row"><input id="lh" type="number" step="0.1" min="0" placeholder="Hours"><select id="lc">${FLIGHT_CATS.map(c=>`<option>${c}</option>`).join('')}</select><input id="ld" type="date"></div>
+ <div class="row"><input id="ln" placeholder="Notes (aircraft, instructor…)"><button class="b" onclick="addLog()">Add</button></div>
+ <div class="table"><table>${d.log.map((x,i)=>[x,i]).reverse().slice(0,8).map(([x,i])=>`<tr><td>${esc(x.d)}</td><td>${esc(x.cat)}</td><td>${x.h} h</td><td>${esc(x.n)}</td><td><a href="#" onclick="delItem('log',${i});return false">✕</a></td></tr>`).join('')}</table></div></div>
+ <div class="card"><h3>Exams</h3><div class="row"><select id="et"><option>DGCA CPL (Ground Exams)</option><option>RTR(A) – Radio Telephony</option><option>Other</option></select><input id="en" placeholder="Subject / name"><input id="ed" type="date"></div>
+ <div class="row"><select id="es"><option>Planned</option><option>Passed</option><option>Failed / retake</option></select><button class="b" onclick="addExam()">Add exam</button></div>
+ <div class="table"><table>${d.exams.map((x,i)=>`<tr><td>${esc(x.t)}</td><td>${esc(x.n)}</td><td>${esc(x.d)}</td><td>${esc(x.s)}</td><td><a href="#" onclick="delItem('exams',${i});return false">✕</a></td></tr>`).join('')}</table></div></div>
+ <div class="card"><h3>Medicals</h3><div class="row"><select id="mt"><option>DGCA Class 2</option><option>DGCA Class 1</option><option>Other</option></select><input id="md" type="date" title="Expiry date"><button class="b" onclick="addMed()">Add</button></div>
+ <p class="mu">Enter the expiry date from your certificate.</p><div class="table"><table>${d.meds.map((x,i)=>{const dl=Math.ceil((new Date(x.d)-new Date())/864e5);return `<tr><td>${esc(x.t)}</td><td>${esc(x.d)}</td><td class="${dl<60?'caution':'go'}">${isNaN(dl)?'':dl+' days left'}</td><td><a href="#" onclick="delItem('meds',${i});return false">✕</a></td></tr>`}).join('')}</table></div></div>
+ <div class="card"><h3>Saved programmes</h3>${saved.length?saved.map(s=>`<div>★ ${esc(s)}</div>`).join(''):'<p class="mu">Star airlines in Cadet Programmes to save them here.</p>'}</div></div>
+ ${d.exams.some(e=>SYL[e.t])?`<div class="card"><h3>Syllabus</h3><p class="mu">Topic summary for orientation. Always confirm against the official DGCA syllabus and your ground school.</p>${[...new Set(d.exams.filter(e=>SYL[e.t]).map(e=>e.t))].map(t=>`<h3>${esc(t)}</h3>`+Object.entries(SYL[t]).map(([s,tp])=>`<details><summary>${s}</summary><ul>${tp.map(x=>`<li>${x}</li>`).join('')}</ul></details>`).join('')).join('')}</div>`:''}`}
+function addLog(){const h=parseFloat($('#lh').value);if(!(h>0))return;const d=D();d.log.push({h,cat:$('#lc').value,d:$('#ld').value,n:$('#ln').value});saveD(d);dash()}
+function addExam(){const n=$('#en').value.trim()||$('#et').value;const d=D();d.exams.push({t:$('#et').value,n,d:$('#ed').value,s:$('#es').value});saveD(d);dash()}
+function addMed(){if(!$('#md').value)return;const d=D();d.meds.push({t:$('#mt').value,d:$('#md').value});saveD(d);dash()}
+function delItem(k,i){const d=D();d[k].splice(i,1);saveD(d);dash()}
+
+/* ---------- Cadet programmes: OPEN / NOT OPEN ---------- */
+const CAD=[['IndiGo','India','https://www.goindigo.in/careers.html'],['Air India','India','https://www.airindia.com/in/en/careers.html'],['Emirates','UAE','https://www.emirates.com/english/careers/'],['Qatar Airways','Qatar','https://careers.qatarairways.com/'],['Etihad Airways','UAE','https://www.etihad.com/en/careers'],['Singapore Airlines','Singapore','https://www.singaporeair.com/en_UK/careers/'],['Cathay Pacific','Hong Kong','https://careers.cathaypacific.com/'],['British Airways','UK','https://careers.ba.com/'],['Lufthansa','Germany','https://www.lufthansa-aviation-training.com/'],['Qantas','Australia','https://www.qantas.com/au/en/about-us/careers.html'],['Air New Zealand','New Zealand','https://careers.airnewzealand.co.nz/'],['Turkish Airlines','Turkey','https://www.turkishairlines.com/en-int/careers/'],['Japan Airlines','Japan','https://www.jal.com/en/recruit/']];
+const RX_OPEN=/(applications?\s+(are\s+)?(now\s+)?open|now\s+open|opens?\s+applications?|invites?\s+applications?|accepting\s+applications?|apply\s+(now|by|before)|registrations?\s+open|recruitment\s+drive)/i,RX_SOON=/(will\s+open|to\s+open|opening\s+soon|applications?\s+to\s+open|announces?\s+(new\s+)?cadet)/i,RX_CLOSED=/(applications?\s+closed|closes?|closing|ended|deadline\s+(passed|extended))/i;
+function classify(items,name){const w=name.split(' ')[0].toLowerCase();
+ const rel=items.filter(i=>i.title.toLowerCase().includes(w)&&/cadet|pilot|programme|program|recruit/i.test(i.title)).map(i=>({...i,d:parseDate(i.date)})).sort((a,b)=>(b.d||0)-(a.d||0));
+ for(const i of rel){const t=splitTitle(i.title)[0];if(RX_SOON.test(t))return{s:'soon',ev:i};if(RX_OPEN.test(t)&&!RX_CLOSED.test(t))return{s:'open',ev:i};if(RX_CLOSED.test(t))return{s:'no',ev:i}}
+ return{s:'no',ev:rel[0]||null}}
+function badge(c){if(!c)return '<span class="tag">Checking…</span>';if(c.s==='open')return '<span class="tag t-open">● OPEN</span>';return '<span class="tag t-no">NOT OPEN</span>'+(c.s==='soon'?' <span class="mu t-soon">opening soon?</span>':'')}
+let cview='';
+function cadet(){const p=S.get('ax_profile_'+user,{nat:'India',goal:'IndiGo cadet pilot programme',fto:'FTA Adelaide, Chimes, Insight'});
+ $('#main').innerHTML=`<h2>Cadet Programmes</h2>
+ <div class="card"><b>Your profile</b> <span class="mu">(editable)</span><div class="row"><input id="pn" value="${esc(p.nat)}" placeholder="Nationality"><input id="pg" value="${esc(p.goal)}" placeholder="Primary target"><input id="pf" value="${esc(p.fto)}" placeholder="FTO interests"><button class="b" onclick="S.set('ax_profile_'+user,{nat:$('#pn').value,goal:$('#pg').value,fto:$('#pf').value});cadet()">Save</button></div></div>
+ <div class="card"><div class="row"><input id="cq" placeholder="Filter by airline or country" oninput="cf()"><button class="b g" onclick="refreshC()">Re-check now</button></div>
+ <div class="table"><table id="ct"></table></div><p class="mu" id="lastchk"></p>
+ <p class="mu">Status is worked out from the latest Google News reports of the last 90 days. It is a guide, not an official confirmation. Tap “Official site” to confirm before applying. “NOT OPEN” means no open application window was reported.</p></div>`;
+ cf();cstat(false)}
+function cf(){const q=($('#cq')?.value||'').toLowerCase(),sv=S.get('ax_saved_'+user,[]);
+ $('#ct').innerHTML='<tr><th></th><th>Airline</th><th>Country</th><th>Applications</th><th></th></tr>'+CAD.filter(r=>r.join(' ').toLowerCase().includes(q)).map(r=>{const c=S.get('ax_cs_'+r[0],null);return `<tr><td><a href="#" onclick="tog('${r[0]}');return false">${sv.includes(r[0])?'★':'☆'}</a></td><td>${r[0]}</td><td>${r[1]}</td><td id="cs_${r[0].replace(/\W/g,'')}">${badge(c&&Date.now()-c.t<108e5?c.v:null)}${evid(c&&c.v)}</td><td><a href="${r[2]}" target="_blank" rel="noopener">Official site</a></td></tr>`}).join('')}
+function evid(v){return v&&v.ev?` <a class="mu" href="${esc(v.ev.link)}" target="_blank" rel="noopener">source</a>`:''}
+function tog(n){const s=S.get('ax_saved_'+user,[]),i=s.indexOf(n);i<0?s.push(n):s.splice(i,1);S.set('ax_saved_'+user,s);cf()}
+async function cstat(force){try{const rs=await fetch('/.netlify/functions/research?type=cadet'+(force?'&fresh=1':''));if(rs.ok){const j=await rs.json();if(j.data){const lc=$('#lastchk');if(lc)lc.textContent='Background monitor last checked: '+new Date(j.checked).toLocaleString();for(const r2 of CAD){const v=j.data[r2[0]];if(!v)continue;const vv={s:v.s,ev:v.link?{link:v.link}:null};S.set('ax_cs_'+r2[0],{t:Date.now(),v:vv});const el=$('#cs_'+r2[0].replace(/\W/g,''));if(el)el.innerHTML=badge(vv)+evid(vv)}return}}}catch(e){}
+ for(const r of CAD){const k='ax_cs_'+r[0],c=S.get(k,null);if(!force&&c&&Date.now()-c.t<108e5)continue;
+  try{const it=await gnews(`"${r[0]}" cadet pilot programme applications when:90d`);const v=classify(it,r[0]);S.set(k,{t:Date.now(),v:{s:v.s,ev:v.ev?{link:v.ev.link}:null}});
+   const el=$('#cs_'+r[0].replace(/\W/g,''));if(el)el.innerHTML=badge(v)+(v.ev?` <a class="mu" href="${esc(v.ev.link)}" target="_blank" rel="noopener">source</a>`:'')}catch(e){const el=$('#cs_'+r[0].replace(/\W/g,''));if(el)el.innerHTML='<span class="tag">Check official site</span>'}
+  await new Promise(z=>setTimeout(z,400))}}
+function refreshC(){CAD.forEach(r=>{try{localStorage.removeItem('ax_cs_'+r[0])}catch(e){}});cf();cstat(true)}
+
+/* ---------- News (real headlines) ---------- */
+const NT={'Cadet & Recruitment':'cadet pilot programme OR pilot recruitment OR airline hiring pilots when:30d','India & DGCA':'DGCA OR "Indian aviation" OR IndiGo OR "Air India" when:7d','Airlines & Industry':'airline aircraft order OR airline new routes OR airline results when:7d','Flight Training':'flight training academy OR pilot training OR CPL when:14d','Safety & Regulation':'aviation safety OR aircraft investigation OR aviation regulator when:7d','Community (unverified)':'REDDIT'};
+let ntab='Cadet & Recruitment';
+function news(){$('#main').innerHTML=`<h2>Aviation News</h2><div class="chips" style="margin-bottom:10px">${Object.keys(NT).map(k=>`<button class="${k==ntab?'on':''}" onclick="ntab='${k}';news()">${k}</button>`).join('')}</div><div class="card" id="nl">Loading live news…</div>`;loadNews()}
+async function loadNews(){const el=$('#nl'),k=ntab;try{
+ if(NT[k]==='REDDIT'){const subs=['indianpilots','flying','aviation'];const all=(await Promise.all(subs.map(s=>feed(`https://www.reddit.com/r/${s}/top/.rss?t=week`).catch(()=>[])))).flat();if(!all.length)throw 0;
+  el.innerHTML='<p class="mu">Community posts from Reddit. These are <b>unverified reports</b>, not official announcements.</p>'+all.map(i=>`<div class="nw"><a href="${esc(i.link)}" target="_blank" rel="noopener">${esc(i.title)}</a><div class="mu">Reddit · ${ago(parseDate(i.date))} · <span class="tag">Unverified report</span></div></div>`).join('');return}
+ let it=await gnews(NT[k]);const seen=new Set();it=it.map(i=>({...i,d:parseDate(i.date)})).filter(i=>{const t=splitTitle(i.title)[0].toLowerCase().slice(0,60);if(seen.has(t))return false;seen.add(t);return true}).sort((a,b)=>(b.d||0)-(a.d||0)).slice(0,20);
+ if(!it.length){el.textContent='No recent stories found for this topic.';return}
+ el.innerHTML=it.map(i=>{const [t,s]=splitTitle(i.title);return `<div class="nw"><a href="${esc(i.link)}" target="_blank" rel="noopener">${esc(t)}</a><div class="mu">${esc(s)} · ${i.d?i.d.toLocaleDateString([],{day:'numeric',month:'short'})+' ('+ago(i.d)+')':''}</div></div>`}).join('')+'<p class="mu">Headlines via Google News from the original publishers. Tap a story to read it on the publisher\'s site.</p>'}
+ catch(e){el.innerHTML='News feed could not be loaded right now (the free feed proxy may be rate-limited). Please try again in a minute.'}}
+
+/* ---------- Weather ---------- */
+const WC={0:'Clear',1:'Mostly clear',2:'Partly cloudy',3:'Overcast',45:'Fog',48:'Rime fog',51:'Light drizzle',53:'Drizzle',55:'Heavy drizzle',56:'Freezing drizzle',57:'Freezing drizzle',61:'Light rain',63:'Rain',65:'Heavy rain',66:'Freezing rain',67:'Freezing rain',71:'Light snow',73:'Snow',75:'Heavy snow',77:'Snow grains',80:'Showers',81:'Showers',82:'Violent showers',85:'Snow showers',86:'Heavy snow showers',95:'Thunderstorm',96:'Thunderstorm + hail',99:'Thunderstorm + hail'};
+function weather(){$('#main').innerHTML=`<h2>Flight Weather</h2><div class="card"><div class="row"><input id="wq" placeholder="City or airport area, e.g. Adelaide" value="${esc(S.get('ax_wloc',''))}" onkeydown="if(event.key=='Enter')wx()"><button class="b" onclick="wx()">7-day analysis</button><button class="b g" onclick="wxGeo()">📍 My location</button></div><div id="wo" class="mu">Enter a place and tap 7-day analysis. Data: Open-Meteo.</div></div>`}
+function wxGeo(){if(!navigator.geolocation){$('#wo').textContent='Location not available in this browser.';return}$('#wo').textContent='Getting your location…';navigator.geolocation.getCurrentPosition(p=>wxRun({latitude:p.coords.latitude,longitude:p.coords.longitude,name:'Your location',country:''}),()=>{$('#wo').textContent='Location permission denied. Type a place instead.'})}
+async function geocode(q){for(const t of [q,q.split(',')[0],q.split(/\s+/)[0]]){if(!t.trim())continue;const g=await(await fetch('https://geocoding-api.open-meteo.com/v1/search?count=1&language=en&name='+encodeURIComponent(t.trim()))).json();if(g.results&&g.results.length)return g.results[0]}return null}
+async function wx(){const q=$('#wq').value.trim(),o=$('#wo');if(!q){o.textContent='Type a place first.';return}o.textContent='Fetching forecast…';
+ try{const L=await geocode(q);if(!L){o.textContent='Location not found. Try a nearby city name.';return}S.set('ax_wloc',q);await wxRun(L)}catch(e){o.textContent='Could not reach the weather service. Check your connection and try again.'}}
+function rate(g,c,pp,vis){let s=0,why=[];
+ if(c>=95){s=2;why.push('thunderstorms')}
+ if(g>=40){s=2;why.push('gusts '+g+' km/h')}else if(g>=28){s=Math.max(s,1);why.push('gusty '+g+' km/h')}
+ if([65,67,75,82,86].includes(c)){s=2;why.push('heavy precipitation')}else if([45,48,51,53,55,56,57,61,63,66,71,73,77,80,81,85].includes(c)){s=Math.max(s,1);why.push((WC[c]||'').toLowerCase())}
+ if(pp>=60){s=Math.max(s,1);why.push(pp+'% rain chance')}
+ if(vis!=null&&vis<5000){s=Math.max(s,1);why.push('visibility '+(vis/1000).toFixed(1)+' km')}
+ return{s,why}}
+async function wxRun(L){const o=$('#wo');o.textContent='Fetching forecast…';
+ try{const r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${L.latitude}&longitude=${L.longitude}&timezone=auto&forecast_days=7&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,wind_speed_10m_max,wind_gusts_10m_max,sunrise,sunset&hourly=visibility`);
+ const w=await r.json();if(!w.daily)throw new Error('no data');const d=w.daily,H=(w.hourly&&w.hourly.visibility)||[];
+ const vmin=i=>{const v=H.slice(i*24+7,i*24+19).filter(x=>x!=null);return v.length?Math.min(...v):null};
+ const R=d.time.map((t,i)=>({t,i,...rate(Math.round(d.wind_gusts_10m_max[i]||0),d.weather_code[i],d.precipitation_probability_max[i]||0,vmin(i))}));
+ const lab=['GO','CAUTION','NO-GO'],cl=['go','caution','nogo'],best=R.filter(r=>r.s==0).map(r=>new Date(r.t+'T12:00').toLocaleDateString([],{weekday:'short'}));
+ o.innerHTML=`<h3 style="color:var(--tx)">${esc(L.name)}${L.country?', '+esc(L.country):''}</h3><p style="color:var(--tx)">Week summary: <b class="go">${R.filter(r=>r.s==0).length} GO</b> · <b class="caution">${R.filter(r=>r.s==1).length} CAUTION</b> · <b class="nogo">${R.filter(r=>r.s==2).length} NO-GO</b>. ${best.length?'Best days for training flights: '+best.join(', ')+'.':'No clearly good flying days this week.'}</p>
+ <div class="wx">${R.map(r=>`<div style="color:var(--tx)"><b>${new Date(r.t+'T12:00').toLocaleDateString([],{weekday:'short',day:'numeric',month:'short'})}</b><div>${WC[d.weather_code[r.i]]||'—'}</div><div class="mu">${Math.round(d.temperature_2m_min[r.i])}–${Math.round(d.temperature_2m_max[r.i])}°C · wind ${Math.round(d.wind_speed_10m_max[r.i])}, gust ${Math.round(d.wind_gusts_10m_max[r.i])} km/h</div><div class="mu">Rain ${d.precipitation_probability_max[r.i]??0}% · ☀ ${d.sunrise[r.i].slice(11)}–${d.sunset[r.i].slice(11)}</div><b class="${cl[r.s]}">${lab[r.s]}</b><div class="mu">${esc(r.why.join(', ')||'No significant hazards')}</div></div>`).join('')}</div>
+ <p class="mu">Guidance for light-aircraft VFR training from forecast model data, not an official briefing. Always check METAR/TAF, NOTAMs and with your instructor before flying. The go/no-go decision is the pilot's.</p>`}
+ catch(e){o.textContent='Weather service error. Please try again shortly.'}}
+
+boot();
+</script></body></html>
